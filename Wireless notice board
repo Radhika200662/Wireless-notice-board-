@@ -1,0 +1,37 @@
+#include <LiquidCrystal.h>
+
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);  // RS, E, D4, D5, D6, D7
+
+String message = "";
+
+void setup() {
+  lcd.begin(16, 2);
+  lcd.print("Wireless Notice");
+  lcd.setCursor(0, 1);
+  lcd.print("Board Ready...");
+  delay(2000);
+  lcd.clear();
+  lcd.print("Waiting Msg...");
+  
+  Serial.begin(9600);  // Bluetooth communication rate
+}
+
+void loop() {
+  while (Serial.available()) {
+    delay(10);
+    char c = Serial.read();
+    message += c;
+  }
+
+  if (message.length() > 0) {
+    lcd.clear();
+    lcd.setCursor(0, 0);
+    lcd.print("New Message:");
+    lcd.setCursor(0, 1);
+    lcd.print(message);
+    delay(5000);  // Display for 5 seconds
+    message = "";
+    lcd.clear();
+    lcd.print("Waiting Msg...");
+  }
+}
